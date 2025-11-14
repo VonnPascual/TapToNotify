@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>QR Code Scanner - Admin Panel</title>
+  <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background-color: #f0f2f5;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      display: flex;
+      gap: 30px;
+      max-width: 1000px;
+      width: 100%;
+      align-items: flex-start;
+    }
+
+    .scanner-section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .info-section {
+      flex: 1;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      min-height: 400px;
+    }
+
+    h2 {
+      color: #333;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    #reader {
+      width: 100%;
+      max-width: 400px;
+      height: 300px;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 16px;
+      text-align: center;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .success {
+      color: #007b00;
+      background: #d4edda;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #c3e6cb;
+    }
+
+    .error {
+      color: #721c24;
+      background: #f8d7da;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #f5c6cb;
+    }
+
+    .warning {
+      color: #856404;
+      background: #fff3cd;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #ffeaa7;
+    }
+
+    .info {
+      color: #0c5460;
+      background: #d1ecf1;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #bee5eb;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      background-color: #007bff;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    button:disabled {
+      background-color: #6c757d;
+      cursor: not-allowed;
+    }
+
+    .student-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    .student-table th,
+    .student-table td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: left;
+    }
+
+    .student-table th {
+      background-color: #f8f9fa;
+      font-weight: bold;
+    }
+
+    .student-table tr:nth-child(even) {
+      background-color: #f8f9fa;
+    }
+
+    .cooldown-display {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #6c757d;
+    }
+
+    .cooldown-active {
+      color: #dc3545;
+      font-weight: bold;
+    }
+
+    .status-indicator {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+
+    .status-active {
+      background-color: #28a745;
+    }
+
+    .status-inactive {
+      background-color: #dc3545;
+    }
+
+    .email-status {
+      margin-top: 10px;
+      padding: 8px;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    .email-sent {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .email-failed {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    .last-scan-info {
+      background: #e9ecef;
+      padding: 15px;
+      border-radius: 5px;
+      margin-bottom: 15px;
+    }
+
+    .scan-count {
+      font-size: 12px;
+      color: #6c757d;
+      margin-top: 5px;
+    }
+
+    .camera-permission {
+      background: #fff3cd;
+      color: #856404;
+      padding: 15px;
+      border-radius: 5px;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .permission-btn {
+      background: #28a745;
+      margin: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Tap To Notify - QR Code Scanner</h2>
+  
+  <div class="container">
+    <!-- Scanner Section -->
+    <div class="scanner-section">
+      <div id="reader">Initializing camera...</div>
+      <div id="result" class="info">Waiting for QR code...</div>
+      
+      <div class="cooldown-display" id="cooldownDisplay">
+        Cooldown: <span id="cooldownStatus">Ready to scan</span>
+      </div>
+      
+      <button onclick="stopScanning()">Stop Scanner</button>
+      <button onclick="startScanner()" id="startButton" style="display: none;">Start Scanner</button>
+      <button onclick="requestCameraPermission()" id="permissionButton" class="permission-btn" style="display: none;">Grant Camera Permission</button>
+    </div>
+
+    <!-- Information Section -->
+    <div class="info-section">
+      <h3>Student Information</h3>
+      
+      <!-- Camera Permission Warning -->
+      <div class="camera-permission" id="cameraPermissionWarning" style="display: none;">
+        <strong>Camera Access Required</strong>
+        <p>Please allow camera access to use the QR scanner. Click the "Grant Camera Permission" button and allow access when prompted.</p>
+      </div>
+
+      <!-- Last Scan Info -->
+      <div class="last-scan-info" id="lastScanInfo" style="display: none;">
+        <strong>Last Scan:</strong>
+        <div id="lastScanDetails"></div>
+        <div class="scan-count" id="scanCount"></div>
+      </div>
+
+      <!-- Student Details Table -->
+      <table class="student-table" id="studentTable">
+        <thead>
+          <tr>
+            <th>Learner Number</th>
+            <th>Student Name</th>
+            <th>Grade Level</th>
+            <th>Parent Email</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="studentTableBody">
+          <tr>
+            <td colspan="5" style="text-align: center;">No student data available</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Email Status -->
+      <div class="email-status" id="emailStatus" style="display: none;">
+        <strong>Email Notification:</strong> <span id="emailMessage"></span>
+      </div>
+    </div>
+  </div>
+
+<script>
+    let html5QrCode;
+    let scanCount = 0;
+    let lastScanData = null;
+    let lastScanTime = 0;
+    const SCAN_COOLDOWN = 5000; // 5 seconds
+    let isScannerActive = false;
+
+    // Check camera permissions on page load
+    async function checkCameraPermissions() {
+        try {
+            // Try to get camera stream to test permissions
+            const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+            // If we get here, permissions are granted
+            stream.getTracks().forEach(track => track.stop());
+            return true;
+        } catch (error) {
+            console.log('Camera permission not granted:', error);
+            return false;
+        }
+    }
+
+    async function requestCameraPermission() {
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+            // Permissions granted, stop the test stream and start scanner
+            stream.getTracks().forEach(track => track.stop());
+            document.getElementById('cameraPermissionWarning').style.display = 'none';
+            document.getElementById('permissionButton').style.display = 'none';
+            startScanner();
+        } catch (error) {
+            console.error('Failed to get camera permission:', error);
+            document.getElementById('reader').innerText = "Camera access denied. Please check browser permissions.";
+            document.getElementById('result').innerText = "Please allow camera access and refresh the page.";
+            document.getElementById('result').className = 'error';
+        }
+    }
+
+    async function startScanner() {
+        if (isScannerActive) return;
+
+        const qrCodeSuccessCallback = (decodedText, decodedResult) => {
+            const now = Date.now();
+            
+            // Check if we're in cooldown
+            if (now - lastScanTime < SCAN_COOLDOWN) {
+                const remaining = Math.ceil((SCAN_COOLDOWN - (now - lastScanTime)) / 1000);
+                document.getElementById("result").innerText = `Please wait ${remaining}s before next scan`;
+                document.getElementById("result").className = 'warning';
+                return;
+            }
+
+            lastScanTime = now;
+            updateCooldownDisplay();
+
+            document.getElementById("result").innerText = `Scanned: ${decodedText}`;
+            document.getElementById("result").className = 'info';
+
+            // Send to backend
+            fetch("/api/process-scan", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ qr_data: decodedText }),
+            })
+            .then((response) => response.json())
+            .then((data) => {
+                scanCount++;
+                updateUI(data, decodedText);
+            })
+            .catch((error) => {
+                console.error("Error:", error);
+                document.getElementById("result").innerText = "Error processing scan";
+                document.getElementById("result").className = 'error';
+            });
+        };
+
+        const config = { 
+            fps: 10,
+            qrbox: { width: 250, height: 250 },
+            rememberLastUsedCamera: true,
+            supportedScanTypes: [
+                Html5QrcodeScanType.SCAN_TYPE_CAMERA
+            ]
+        };
+
+        try {
+            html5QrCode = new Html5Qrcode("reader");
+            
+            // Get available cameras
+            const cameras = await Html5Qrcode.getCameras();
+            if (cameras && cameras.length) {
+                // Use the first available camera (usually the default one)
+                const cameraId = cameras[0].id;
+                
+                await html5QrCode.start(
+                    cameraId, 
+                    config, 
+                    qrCodeSuccessCallback, 
+                    () => {
+                        // QR Code scanning started successfully
+                        console.log("QR Scanner started successfully");
+                        document.getElementById("startButton").style.display = 'none';
+                        isScannerActive = true;
+                    }
+                ).catch(err => {
+                    console.error("Failed to start scanning:", err);
+                    handleCameraError(err);
+                });
+            } else {
+                document.getElementById("reader").innerText = "No camera found on this device.";
+                document.getElementById("result").innerText = "Please connect a camera and refresh the page.";
+                document.getElementById("result").className = 'error';
+            }
+        } catch (err) {
+            console.error("Camera initialization failed:", err);
+            handleCameraError(err);
+        }
+    }
+
+    function handleCameraError(error) {
+        console.error("Camera error:", error);
+        document.getElementById("reader").innerText = "Camera error occurred";
+        document.getElementById("result").innerText = "Unable to access camera. Please check permissions.";
+        document.getElementById("result").className = 'error';
+        
+        // Show permission request button
+        document.getElementById('cameraPermissionWarning').style.display = 'block';
+        document.getElementById('permissionButton').style.display = 'block';
+        document.getElementById('startButton').style.display = 'block';
+    }
+
+    function stopScanning() {
+        if (html5QrCode && isScannerActive) {
+            html5QrCode.stop().then(() => {
+                document.getElementById("reader").innerText = "Scanner stopped.";
+                document.getElementById("startButton").style.display = 'block';
+                isScannerActive = false;
+            }).catch((err) => {
+                console.error("Failed to stop scanner:", err);
+            });
+        }
+    }
+
+    function updateCooldownDisplay() {
+        const cooldownStatus = document.getElementById("cooldownStatus");
+        const resultElement = document.getElementById("result");
+        const now = Date.now();
+        const timeSinceLastScan = now - lastScanTime;
+        
+        if (timeSinceLastScan < SCAN_COOLDOWN) {
+            const remaining = Math.ceil((SCAN_COOLDOWN - timeSinceLastScan) / 1000);
+            cooldownStatus.innerHTML = `<span class="cooldown-active">${remaining}s remaining</span>`;
+            
+            if (resultElement.innerText.includes('Please wait') || resultElement.innerText.includes('Scanned:')) {
+                resultElement.innerText = `Please wait ${remaining}s before next scan`;
+                resultElement.className = 'warning';
+            }
+        } else {
+            cooldownStatus.innerText = "Ready to scan";
+            
+            if (resultElement.innerText.includes('Please wait')) {
+                resultElement.innerText = "Ready to scan - show QR code";
+                resultElement.className = 'info';
+            }
+        }
+    }
+
+    function updateUI(data, scannedText) {
+        const resultElement = document.getElementById("result");
+        resultElement.innerText = data.message;
+        
+        if (data.success) {
+            resultElement.className = 'success';
+            updateStudentTable(data, scannedText);
+            
+            if (data.message.includes('Email sent')) {
+                showEmailStatus(true, data.message);
+            } else {
+                showEmailStatus(false, "No parent email found for notification");
+            }
+            
+            updateLastScanInfo(data, scannedText);
+        } else {
+            resultElement.className = data.message.includes('wait') ? 'warning' : 'error';
+        }
+    }
+
+    function updateStudentTable(data, studentId) {
+        const tableBody = document.getElementById("studentTableBody");
+        tableBody.innerHTML = `
+            <tr>
+                <td>${studentId}</td>
+                <td>${data.student_name || 'N/A'}</td>
+                <td>N/A</td>
+                <td>${data.message.includes('Email sent') ? 
+                    data.message.split('Email sent to ')[1]?.split('.')[0] || 'N/A' : 
+                    'Not available'}</td>
+                <td>
+                    <span class="status-indicator ${data.action?.includes('ENTERED') ? 'status-active' : 'status-inactive'}"></span>
+                    ${data.action || 'Unknown'}
+                </td>
+            </tr>
+        `;
+    }
+
+    function updateLastScanInfo(data, studentId) {
+        const lastScanInfo = document.getElementById("lastScanInfo");
+        const lastScanDetails = document.getElementById("lastScanDetails");
+        const scanCountElement = document.getElementById("scanCount");
+        
+        lastScanInfo.style.display = 'block';
+        lastScanDetails.innerHTML = `
+            <strong>Student:</strong> ${data.student_name || studentId}<br>
+            <strong>Action:</strong> ${data.action || 'Processed'}<br>
+            <strong>Time:</strong> ${new Date().toLocaleTimeString()}
+        `;
+        scanCountElement.innerText = `Total scans: ${scanCount}`;
+        
+        lastScanData = {
+            studentId: studentId,
+            studentName: data.student_name,
+            action: data.action,
+            timestamp: new Date()
+        };
+    }
+
+    function showEmailStatus(success, message) {
+        const emailStatus = document.getElementById("emailStatus");
+        const emailMessage = document.getElementById("emailMessage");
+        
+        emailStatus.style.display = 'block';
+        emailStatus.className = `email-status ${success ? 'email-sent' : 'email-failed'}`;
+        emailMessage.innerText = success ? 
+            'Email notification sent successfully to parent!' : 
+            message;
+    }
+
+    // Initialize scanner when page loads
+    window.addEventListener("load", async function() {
+        // Check if we have camera permissions first
+        const hasPermission = await checkCameraPermissions();
+        if (hasPermission) {
+            startScanner();
+        } else {
+            document.getElementById('cameraPermissionWarning').style.display = 'block';
+            document.getElementById('permissionButton').style.display = 'block';
+            document.getElementById('reader').innerText = "Camera permission required";
+        }
+    });
+
+    // Continuous cooldown timer
+    setInterval(updateCooldownDisplay, 1000);
+</script>
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Dashboard - Admin Panel — Tap to Notify</title>
+<style>
+/* ===== CSS VARIABLES ===== */
+:root {
+  --font: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  --sidebar-w: 230px;
+  --logo-size: 84px;
+  --accent: #0d6efd;
+  --bg: #e9e9e9;
+  --card: #fff;
+  --muted: #8a8a8a;
+  --radius: 12px;
+  --base: 15px;
+}
+
+/* ===== RESET & BASE STYLES ===== */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  font-size: var(--base);
+  color: #111;
+}
+
+/* ===== LAYOUT ===== */
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: var(--sidebar-w);
+  background: #fff;
+  border-right: 1px solid #e6e6e6;
+  padding: 22px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.main {
+  flex: 1;
+  padding: 28px 36px;
+}
+
+/* ===== BRAND ===== */
+.brand {
+  text-align: center;
+}
+
+.brand img {
+  width: var(--logo-size);
+  height: var(--logo-size);
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+  margin: 0 auto;
+}
+
+.brand .title {
+  margin-top: 8px;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+/* ===== NAVIGATION ===== */
+.nav {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px;
+  border-radius: 8px;
+  color: #111;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav a:hover {
+  background: #f2f6fb;
+}
+
+.nav a.active {
+  background: #eef4ff;
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+
+/* ===== USER FOOTER ===== */
+.user-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid #f3f3f3;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #111;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+/* ===== HEADER ===== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.header h1 {
+  font-size: 28px;
+  margin: 0;
+}
+
+.header p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ===== GRID & CARDS ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.card {
+  background: var(--card);
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+.card h3 {
+  color: var(--accent);
+  margin: 0;
+  font-size: 18px;
+}
+
+.card p {
+  color: var(--muted);
+  margin: 10px 0;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  text-decoration: none;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn:hover {
+  background: #0b5ed7;
+}
+
+.btn-secondary {
+  background: #6c757d;
+}
+
+.btn-secondary:hover {
+  background: #5c636a;
+}
+
+.btn-danger {
+  background: #dc3545;
+}
+
+.btn-danger:hover {
+  background: #bb2d3b;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center;
+  color: #777;
+  margin-top: 18px;
+  font-size: 13px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .sidebar {
+    display: none;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div>
+      <div class="brand">
+        <img src="{{ url_for('static', filename='schoologo.png') }}" alt="Tap to Notify logo" />
+        <div class="title">Tap to Notify</div>
+      </div>
+
+      <nav class="nav">
+        <a href="{{ url_for('admin_dashboard') }}" class="active">
+          <!-- Dashboard icon -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+          Dashboard
+        </a>
+        <a href="{{ url_for('manage_students') }}">
+          <!-- Manage Students icon -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          Manage Students
+        </a>
+        <a href="{{ url_for('reports_admin') }}">
+          <!-- Reports icon -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14,2 14,8 20,8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10,9 9,9 8,9"></polyline>
+          </svg>
+          Reports
+        </a>
+		<a href="{{ url_for('qr_scanner') }}" {% if request.endpoint == 'qr_scanner' %}class="active"{% endif %}>
+		   <!-- QR Scanner icon -->
+		  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+			<rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+			<path d="M8 7v10"></path>
+			<path d="M12 7v10"></path>
+			<path d="M17 7v10"></path>
+			<path d="M7 12h10"></path>
+			<path d="M7 8h10"></path>
+			<path d="M7 16h10"></path>
+		</svg>
+		  QR Scanner
+		</a>
+        <a href="{{ url_for('system_maintenance') }} ">
+          <!-- System Maintenance icon -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          System Maintenance
+        </a>
+        <a href="{{ url_for('logout') }}" onclick="logout()">
+          <!-- Logout icon -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16,17 21,12 16,7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          Log out
+        </a>
+      </nav>
+    </div>
+
+    <div class="user-footer">
+      <div class="avatar">AD</div>
+      <div>
+        <div style="font-weight:700">Administrator</div>
+        <div style="color:var(--muted);font-size:13px">admin@school.edu</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="header">
+      <div>
+        <h1>Dashboard</h1>
+        <p>Welcome, Administrator!</p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Manage Students</h3>
+        <p>Add, edit, or delete student records in the system.</p>
+        <a class="btn" href="{{ url_for('manage_students') }}">Manage Students</a>
+      </div>
+      <div class="card">
+        <h3>View Reports</h3>
+        <p>View daily reports and export filtered data as PDF.</p>
+        <a class="btn" href="{{ url_for('reports_admin') }}">View Reports</a>
+      </div>
+      <div class="card">
+        <h3>System Maintenance</h3>
+        <p>Backup the database and perform system maintenance tasks.</p>
+        <a class="btn" href="{{ url_for('system_maintenance') }}">System Maintenance</a>
+      </div>
+      <div class="card">
+        <h3>Quick Actions</h3>
+        <p>Quick access to frequently used functions.</p>
+        <div style="display: flex; gap: 10px; margin-top: 15px;">
+          <a class="btn" href="{{ url_for('manage_students') }}">Add Student</a>
+          <a class="btn btn-secondary" href="{{ url_for('reports_admin') }}">Generate Report</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer">© 2025 Tap to Notify — All Rights Reserved.</div>
+  </main>
+</div>
+
+<script>
+function logout() {
+  if(confirm('Are you sure you want to log out?')) {
+    alert('Logging out...');
+    window.location.href = '{{ url_for('login') }}';
+  }
+}
+</script>
+</body>
+</html>

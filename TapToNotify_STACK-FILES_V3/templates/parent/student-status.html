@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Student Status - Parent Panel — Tap to Notify</title>
+
+<style>
+/* ===== CSS VARIABLES ===== */
+:root {
+  --font: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  --sidebar-w: 230px;
+  --logo-size: 84px;
+  --accent: #0d6efd;
+  --bg: #e9e9e9;
+  --card: #fff;
+  --muted: #8a8a8a;
+  --radius: 12px;
+  --base: 15px;
+}
+
+/* ===== RESET & BASE STYLES ===== */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  font-size: var(--base);
+  color: #111;
+}
+
+/* ===== LAYOUT ===== */
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: var(--sidebar-w);
+  background: #fff;
+  border-right: 1px solid #e6e6e6;
+  padding: 22px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.main {
+  flex: 1;
+  padding: 28px 36px;
+}
+
+/* ===== BRAND ===== */
+.brand {
+  text-align: center;
+}
+
+.brand img {
+  width: var(--logo-size);
+  height: var(--logo-size);
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+  margin: 0 auto;
+}
+
+.brand .title {
+  margin-top: 8px;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+/* ===== NAVIGATION ===== */
+.nav {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px;
+  border-radius: 8px;
+  color: #111;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav a:hover {
+  background: #f2f6fb;
+}
+
+.nav a.active {
+  background: #eef4ff;
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+
+/* ===== USER FOOTER ===== */
+.user-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid #f3f3f3;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #111;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+/* ===== HEADER ===== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.header h1 {
+  font-size: 28px;
+  margin: 0;
+}
+
+.header p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--card);
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  margin-bottom: 16px;
+}
+
+.card h3 {
+  color: var(--accent);
+  margin: 0 0 12px 0;
+  font-size: 20px;
+}
+
+.card p {
+  color: var(--muted);
+  margin: 8px 0;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  text-decoration: none;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 10px;
+}
+
+.btn:hover {
+  background: #0b5ed7;
+}
+
+/* ===== STATUS INDICATORS ===== */
+.status-on-campus {
+  color: #28a745;
+  font-weight: 700;
+  background: #d4edda;
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.status-off-campus {
+  color: #dc3545;
+  font-weight: 700;
+  background: #f8d7da;
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.status-unknown {
+  color: #6c757d;
+  font-weight: 700;
+  background: #e2e3e5;
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+/* ===== MESSAGE STYLES ===== */
+.message {
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  display: none;
+}
+
+.error {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.success {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.info {
+  background: #d1ecf1;
+  color: #0c5460;
+  border: 1px solid #bee5eb;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center;
+  color: #777;
+  margin-top: 18px;
+  font-size: 13px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .sidebar {
+    display: none;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div>
+      <div class="brand">
+        <img src="{{ url_for('static', filename='schoologo.png') }}" alt="Tap to Notify logo" />
+        <div class="title">Tap to Notify</div>
+      </div>
+
+      <nav class="nav">
+        <a href="{{ url_for('dashboard') }}">
+          <img src="https://www.svgrepo.com/download/535437/home.svg" width="18" height="18" alt="home icon" />
+          Dashboard
+        </a>
+        <a href="{{ url_for('parent_students') }}">
+          <img src="https://www.svgrepo.com/download/127598/graduation-hat.svg" width="18" height="18" alt="graduation hat icon" />
+          Linked Students
+        </a>
+        <a href="{{ url_for('student_status') }}" class="active">
+          <img src="https://www.svgrepo.com/download/479609/paper-and-pen.svg" width="18" height="18" alt="paper and pen icon" />
+          Student Status
+        </a>
+        <a href="{{ url_for('student_history') }}">
+          <img src="https://www.svgrepo.com/download/509998/history.svg" width="18" height="18" alt="history icon" />
+          Student History
+        </a>
+        <a href="{{ url_for('reports') }}">
+          <img src="https://www.svgrepo.com/download/535397/folder-open.svg" width="18" height="18" alt="folder icon" />
+          Reports
+        </a>
+        <a href="{{ url_for('profile') }}">
+          <img src="https://www.svgrepo.com/download/495688/setting-2.svg" width="18" height="18" alt="settings icon" />
+          Profile Setting
+        </a>
+        <a href="{{ url_for('logout') }}">
+          <img src="https://www.svgrepo.com/download/507358/logout.svg" width="18" height="18" alt="logout icon" />
+          Log out
+        </a>
+      </nav>
+    </div>
+
+	<div class="user-footer">
+		<div class="avatar" id="sidebar-avatar">PU</div>
+		<div>
+		   <div style="font-weight:700" id="sidebar-name">Parent User</div>
+			<div style="color:var(--muted);font-size:13px" id="sidebar-email">parentuser@gmail.com</div>
+		</div>
+	</div>
+  </aside>
+
+  <main class="main">
+    <div class="header">
+      <div>
+        <h1>Student Status</h1>
+        <p style="color:var(--muted)">Real-time campus attendance status for your students</p>
+      </div>
+      <button class="btn" onclick="refreshStatus()" id="refreshBtn">Refresh Status</button>
+    </div>
+
+    <!-- Message Display -->
+    <div id="message" class="message"></div>
+
+    <!-- Student Status Cards Container -->
+    <div id="student-cards-container">
+      <div class="card">
+        <p style="text-align: center; color: var(--muted);">Loading student status...</p>
+      </div>
+    </div>
+    
+    <div class="footer">© 2025 Tap to Notify — All Rights Reserved.</div>
+  </main>
+</div>
+
+<script>
+// Function to show message
+function showMessage(message, type) {
+  const messageElement = document.getElementById('message');
+  messageElement.textContent = message;
+  messageElement.className = `message ${type}`;
+  messageElement.style.display = 'block';
+  
+  setTimeout(() => {
+    messageElement.style.display = 'none';
+  }, 5000);
+}
+
+// Function to format date and time for display
+function formatDateTime(dateString, timeString) {
+  if (!dateString) return 'No records found';
+  
+  const date = new Date(dateString);
+  const options = { 
+    year: 'numeric', 
+    month: 'short', 
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true
+  };
+  
+  return date.toLocaleDateString('en-US', options);
+}
+
+// Function to format time for display
+function formatTime(timeString) {
+  if (!timeString) return null;
+  
+  try {
+    if (typeof timeString === 'string' && timeString.includes(':')) {
+      const parts = timeString.split(':');
+      let hours = parseInt(parts[0]);
+      const minutes = parseInt(parts[1]);
+      
+      const period = hours >= 12 ? 'PM' : 'AM';
+      hours = hours % 12;
+      hours = hours === 0 ? 12 : hours;
+      
+      return `${hours}:${minutes.toString().padStart(2, '0')} ${period}`;
+    }
+    return timeString;
+  } catch (error) {
+    return timeString;
+  }
+}
+
+// Function to load student status from API
+async function loadStudentStatus() {
+  const refreshBtn = document.getElementById('refreshBtn');
+  const container = document.getElementById('student-cards-container');
+  
+  refreshBtn.disabled = true;
+  refreshBtn.textContent = 'Loading...';
+  container.innerHTML = '<div class="card"><p style="text-align: center; color: var(--muted);">Loading student status...</p></div>';
+  
+  try {
+    const response = await fetch('/api/parent/student_status');
+    const data = await response.json();
+    
+    if (data.success) {
+      displayStudentStatus(data.students);
+      showMessage(`Status updated for ${data.students.length} student(s)`, 'success');
+    } else {
+      throw new Error(data.message || 'Failed to load student status');
+    }
+  } catch (error) {
+    console.error('Error loading student status:', error);
+    showMessage('Error loading student status: ' + error.message, 'error');
+    container.innerHTML = '<div class="card"><p style="text-align: center; color: var(--muted);">Error loading student status. Please try again.</p></div>';
+  } finally {
+    refreshBtn.disabled = false;
+    refreshBtn.textContent = 'Refresh Status';
+  }
+}
+
+// Function to display student status cards
+function displayStudentStatus(students) {
+  const container = document.getElementById('student-cards-container');
+  
+  if (!students || students.length === 0) {
+    container.innerHTML = `
+      <div class="card">
+        <h3>No Students Linked</h3>
+        <p>You don't have any students linked to your account yet.</p>
+        <button class="btn" onclick="window.location.href='{{ url_for('parent_students') }}'">
+          Link Students
+        </button>
+      </div>
+    `;
+    return;
+  }
+  
+  container.innerHTML = students.map(student => {
+    const statusClass = student.current_status === 'on_campus' ? 'status-on-campus' : 
+                       student.current_status === 'off_campus' ? 'status-off-campus' : 'status-unknown';
+    
+    const statusText = student.current_status === 'on_campus' ? 'ON CAMPUS' : 
+                      student.current_status === 'off_campus' ? 'OFF CAMPUS' : 'UNKNOWN';
+    
+    const lastActivity = student.last_activity_date ? 
+      formatDateTime(student.last_activity_date, student.last_activity_time) : 
+      'No activity recorded';
+    
+    const lastAction = student.last_action ? student.last_action : 'No recent activity';
+    
+    return `
+      <div class="card">
+        <h3>${student.first_name} ${student.last_name} - Grade ${student.grade_level}</h3>
+        <p><strong>Learner Number:</strong> ${student.learner_number || 'N/A'}</p>
+        <p><strong>Current Status:</strong> <span class="${statusClass}">${statusText}</span></p>
+        <p><strong>Last Activity:</strong> ${lastActivity}</p>
+        <p><strong>Last Action:</strong> ${lastAction}</p>
+        <button class="btn" onclick="window.location.href='{{ url_for('student_history') }}?student=${student.student_id}'">
+          View Full History
+        </button>
+      </div>
+    `;
+  }).join('');
+}
+
+// Function to refresh status
+function refreshStatus() {
+  loadStudentStatus();
+}
+
+// Initialize page
+document.addEventListener('DOMContentLoaded', function() {
+  loadStudentStatus();
+});
+
+// Auto-refresh every 30 seconds
+setInterval(loadStudentStatus, 30000);
+
+// Update sidebar with current user info
+function updateSidebarInfo() {
+    const avatar = document.getElementById('sidebar-avatar');
+    const name = document.getElementById('sidebar-name');
+    const email = document.getElementById('sidebar-email');
+    
+    // Get user data from session (you may need to adjust based on your session structure)
+    const userName = '{{ session.get("user_name", "Parent User") }}';
+    const userEmail = '{{ session.get("user_email", "parent@email.com") }}';
+    
+    // Update avatar initials
+    if (userName && userName !== 'Parent User') {
+        const nameParts = userName.split(' ');
+        if (nameParts.length >= 2) {
+            const initials = (nameParts[0][0] + nameParts[nameParts.length - 1][0]).toUpperCase();
+            avatar.textContent = initials;
+        } else if (nameParts.length === 1) {
+            avatar.textContent = nameParts[0][0].toUpperCase();
+        }
+    }
+    
+    // Update name and email
+    name.textContent = userName;
+    email.textContent = userEmail;
+}
+
+// Call the function when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    updateSidebarInfo();
+});
+
+</script>
+</body>
+</html>

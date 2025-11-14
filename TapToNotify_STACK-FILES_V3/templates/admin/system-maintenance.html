@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>System Maintenance - Admin Panel — Tap to Notify</title>
+<style>
+/* ===== CSS VARIABLES ===== */
+:root {
+  --font: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  --sidebar-w: 230px;
+  --logo-size: 84px;
+  --accent: #0d6efd;
+  --bg: #e9e9e9;
+  --card: #fff;
+  --muted: #8a8a8a;
+  --radius: 12px;
+  --base: 15px;
+}
+
+/* ===== RESET & BASE STYLES ===== */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  font-size: var(--base);
+  color: #111;
+}
+
+/* ===== LAYOUT ===== */
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: var(--sidebar-w);
+  background: #fff;
+  border-right: 1px solid #e6e6e6;
+  padding: 22px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.main {
+  flex: 1;
+  padding: 28px 36px;
+}
+
+/* ===== BRAND ===== */
+.brand {
+  text-align: center;
+}
+
+.brand img {
+  width: var(--logo-size);
+  height: var(--logo-size);
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+  margin: 0 auto;
+}
+
+.brand .title {
+  margin-top: 8px;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+/* ===== NAVIGATION ===== */
+.nav {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px;
+  border-radius: 8px;
+  color: #111;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav a:hover {
+  background: #f2f6fb;
+}
+
+.nav a.active {
+  background: #eef4ff;
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+
+/* ===== USER FOOTER ===== */
+.user-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid #f3f3f3;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #111;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+/* ===== HEADER ===== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.header h1 {
+  font-size: 28px;
+  margin: 0;
+}
+
+.header p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ===== GRID & CARDS ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.card {
+  background: var(--card);
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+.card h3 {
+  color: var(--accent);
+  margin: 0;
+  font-size: 18px;
+}
+
+.card p {
+  color: var(--muted);
+  margin: 10px 0;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  text-decoration: none;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn:hover {
+  background: #0b5ed7;
+}
+
+.btn-secondary {
+  background: #6c757d;
+}
+
+.btn-secondary:hover {
+  background: #5c636a;
+}
+
+.btn-success {
+  background: #198754;
+}
+
+.btn-success:hover {
+  background: #157347;
+}
+
+.btn:disabled {
+  background: #6c757d;
+  cursor: not-allowed;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center;
+  color: #777;
+  margin-top: 18px;
+  font-size: 13px;
+}
+
+/* ===== STATUS MESSAGES ===== */
+.status-message {
+  padding: 12px;
+  border-radius: 6px;
+  margin: 15px 0;
+  display: none;
+}
+
+.status-success {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+  display: block;
+}
+
+.status-error {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+  display: block;
+}
+
+.status-info {
+  background: #d1ecf1;
+  color: #0c5460;
+  border: 1px solid #bee5eb;
+  display: block;
+}
+
+/* ===== BACKUP INFO ===== */
+.backup-info {
+  background: #e7f3ff;
+  padding: 15px;
+  border-radius: 8px;
+  margin: 15px 0;
+  border-left: 4px solid var(--accent);
+}
+
+.backup-info h4 {
+  margin: 0 0 8px 0;
+  color: var(--accent);
+}
+
+.backup-info ul {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+
+.backup-info li {
+  margin-bottom: 5px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .sidebar {
+    display: none;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div>
+      <div class="brand">
+        <img src="{{ url_for('static', filename='schoologo.png') }}" alt="Tap to Notify logo" />
+        <div class="title">Tap to Notify</div>
+      </div>
+
+      <nav class="nav">
+        <a href="{{ url_for('admin_dashboard') }}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+          Dashboard
+        </a>
+        <a href="{{ url_for('manage_students') }}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          Manage Students
+        </a>
+        <a href="{{ url_for('reports_admin') }}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14,2 14,8 20,8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10,9 9,9 8,9"></polyline>
+          </svg>
+          Reports
+        </a>
+		<a href="{{ url_for('qr_scanner') }}">
+		   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+			<rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+			<path d="M8 7v10"></path>
+			<path d="M12 7v10"></path>
+			<path d="M17 7v10"></path>
+			<path d="M7 12h10"></path>
+			<path d="M7 8h10"></path>
+			<path d="M7 16h10"></path>
+		</svg>
+		  QR Scanner
+		</a>
+        <a href="{{ url_for('system_maintenance') }}" class="active">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          System Maintenance
+        </a>
+        <a href="{{ url_for('logout') }}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16,17 21,12 16,7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          Log out
+        </a>
+      </nav>
+    </div>
+
+    <div class="user-footer">
+      <div class="avatar">AD</div>
+      <div>
+        <div style="font-weight:700">Administrator</div>
+        <div style="color:var(--muted);font-size:13px">admin@school.edu</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="header">
+      <div>
+        <h1>System Maintenance</h1>
+        <p>Database backup and system utilities</p>
+      </div>
+    </div>
+
+    <!-- Status Messages -->
+    <div id="statusMessage" class="status-message"></div>
+
+    <!-- Backup Information -->
+    <div class="backup-info">
+      <h4>📁 Database Backup Information</h4>
+      <p>Create a complete backup of your Tap to Notify database. The backup will include:</p>
+      <ul>
+        <li>All student records and information</li>
+        <li>Parent accounts and linkages</li>
+        <li>Attendance records and scan history</li>
+        <li>System logs and admin accounts</li>
+      </ul>
+      <p><strong>File Format:</strong> SQL file (can be restored using MySQL Workbench or command line)</p>
+    </div>
+
+    <div class="grid">
+      <!-- Database Backup Card -->
+      <div class="card">
+        <h3>📊 Database Backup</h3>
+        <p>Create a complete backup of the system database. The backup file will be downloaded automatically.</p>
+        <button class="btn btn-success" onclick="backupDatabase()" id="backupBtn">
+          <span id="backupText">Create Backup Now</span>
+          <span id="backupSpinner" style="display: none;">⏳ Creating Backup...</span>
+        </button>
+        <div id="backupProgress" style="margin-top: 10px; display: none;">
+          <div style="background: #e9ecef; border-radius: 4px; height: 6px;">
+            <div id="progressBar" style="background: var(--accent); height: 100%; width: 0%; border-radius: 4px; transition: width 0.3s;"></div>
+          </div>
+          <div style="font-size: 12px; color: var(--muted); text-align: center; margin-top: 5px;">
+            <span id="progressText">Preparing backup...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- System Information Card -->
+      <div class="card">
+        <h3>ℹ️ System Information</h3>
+        <p><strong>Database:</strong> <span id="dbStatus">Checking...</span></p>
+        <p><strong>Total Students:</strong> <span id="totalStudents">-</span></p>
+        <p><strong>Total Attendance Records:</strong> <span id="totalRecords">-</span></p>
+        <p><strong>Last Backup:</strong> <span id="lastBackup">Never</span></p>
+        <button class="btn btn-secondary" onclick="refreshSystemInfo()">Refresh Info</button>
+      </div>
+    </div>
+    
+    <div class="footer">© 2025 Tap to Notify — All Rights Reserved.</div>
+  </main>
+</div>
+
+<script>
+// System maintenance functions
+let backupInProgress = false;
+
+async function backupDatabase() {
+    if (backupInProgress) return;
+    
+    const backupBtn = document.getElementById('backupBtn');
+    const backupText = document.getElementById('backupText');
+    const backupSpinner = document.getElementById('backupSpinner');
+    const backupProgress = document.getElementById('backupProgress');
+    const progressBar = document.getElementById('progressBar');
+    const progressText = document.getElementById('progressText');
+    const statusMessage = document.getElementById('statusMessage');
+    
+    backupInProgress = true;
+    backupBtn.disabled = true;
+    backupText.style.display = 'none';
+    backupSpinner.style.display = 'inline';
+    backupProgress.style.display = 'block';
+    
+    try {
+        // Simulate progress
+        progressBar.style.width = '25%';
+        progressText.textContent = 'Connecting to database...';
+        
+        const response = await fetch('/admin/backup_database', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        });
+        
+        progressBar.style.width = '75%';
+        progressText.textContent = 'Creating backup file...';
+        
+        if (response.ok) {
+            // Create download link
+            const blob = await response.blob();
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            
+            // Get filename from response headers or use default
+            const contentDisposition = response.headers.get('Content-Disposition');
+            let filename = 'tap_to_notify_backup.sql';
+            if (contentDisposition) {
+                const filenameMatch = contentDisposition.match(/filename="(.+)"/);
+                if (filenameMatch) {
+                    filename = filenameMatch[1];
+                }
+            }
+            
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+            
+            progressBar.style.width = '100%';
+            progressText.textContent = 'Backup completed!';
+            
+            statusMessage.textContent = '✅ Database backup created and downloaded successfully!';
+            statusMessage.className = 'status-message status-success';
+            
+            // Update last backup time
+            document.getElementById('lastBackup').textContent = new Date().toLocaleString();
+            
+            setTimeout(() => {
+                statusMessage.style.display = 'none';
+            }, 5000);
+            
+        } else {
+            const errorData = await response.json();
+            throw new Error(errorData.message || 'Backup failed');
+        }
+        
+    } catch (error) {
+        console.error('Backup error:', error);
+        statusMessage.textContent = '❌ Backup failed: ' + error.message;
+        statusMessage.className = 'status-message status-error';
+        statusMessage.style.display = 'block';
+        
+        progressBar.style.width = '0%';
+        progressText.textContent = 'Backup failed';
+    } finally {
+        setTimeout(() => {
+            backupInProgress = false;
+            backupBtn.disabled = false;
+            backupText.style.display = 'inline';
+            backupSpinner.style.display = 'none';
+            backupProgress.style.display = 'none';
+            progressBar.style.width = '0%';
+        }, 2000);
+    }
+}
+
+async function refreshSystemInfo() {
+    try {
+        const response = await fetch('/admin/system_info');
+        const data = await response.json();
+        
+        if (data.success) {
+            document.getElementById('dbStatus').textContent = 'Connected ✓';
+            document.getElementById('totalStudents').textContent = data.total_students;
+            document.getElementById('totalRecords').textContent = data.total_attendance_records;
+            document.getElementById('lastBackup').textContent = data.last_backup || 'Never';
+        }
+    } catch (error) {
+        document.getElementById('dbStatus').textContent = 'Disconnected ✗';
+        console.error('Error fetching system info:', error);
+    }
+}
+
+// Logout function
+function logout() {
+    if (confirm('Are you sure you want to log out?')) {
+        window.location.href = '{{ url_for('logout') }}';
+    }
+}
+
+// Load system info when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    refreshSystemInfo();
+});
+</script>
+</body>
+</html>

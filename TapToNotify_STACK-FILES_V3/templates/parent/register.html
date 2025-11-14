@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Register — Tap to Notify</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:#f2f4f8;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:100vh;
+}
+.container{
+  background:#fff;
+  padding:40px 50px;
+  border-radius:16px;
+  box-shadow:0 8px 24px rgba(0,0,0,0.1);
+  width:380px;
+  text-align:center;
+}
+h1{margin-bottom:10px;color:#0d6efd;}
+p{color:#555;margin-bottom:25px;}
+.input{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;margin-bottom:14px;font-size:15px;}
+.btn{
+  width:100%;background:#0d6efd;color:#fff;font-weight:600;border:none;padding:12px;border-radius:8px;
+  cursor:pointer;font-size:16px;
+}
+.btn:hover{background:#0955d9;}
+.error {
+  color: #dc3545;
+  background: #f8d7da;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  border: 1px solid #f5c6cb;
+}
+a{color:#0d6efd;text-decoration:none;}
+a:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Register</h1>
+  <p>Create your parent account</p>
+  
+  {% if error %}
+  <div class="error">{{ error }}</div>
+  {% endif %}
+  
+  <form method="POST" action="{{ url_for('register') }}">
+    <input type="text" name="username" class="input" placeholder="Username" required>
+    <input type="email" name="email" class="input" placeholder="Email" required>
+    <input type="password" name="password" class="input" placeholder="Password" required>
+    <input type="text" name="learner_number" class="input" placeholder="Student's Learner Number" required>
+    <button type="submit" class="btn">Register</button>
+  </form>
+  
+  <div style="margin:16px 0;color:#777;"></div>
+  <p style="margin-top:18px;">Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+</div>
+</body>
+</html>

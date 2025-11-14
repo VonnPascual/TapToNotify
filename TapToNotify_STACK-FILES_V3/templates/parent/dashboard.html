@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Dashboard - Parent Panel — Tap to Notify</title>
+
+<style>
+/* ===== CSS VARIABLES ===== */
+:root {
+  --font: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  --sidebar-w: 230px;
+  --logo-size: 84px;
+  --accent: #0d6efd;
+  --bg: #e9e9e9;
+  --card: #fff;
+  --muted: #8a8a8a;
+  --radius: 12px;
+  --base: 15px;
+}
+
+/* ===== RESET & BASE STYLES ===== */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  font-size: var(--base);
+  color: #111;
+}
+
+/* ===== LAYOUT ===== */
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: var(--sidebar-w);
+  background: #fff;
+  border-right: 1px solid #e6e6e6;
+  padding: 22px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.main {
+  flex: 1;
+  padding: 28px 36px;
+}
+
+/* ===== BRAND ===== */
+.brand {
+  text-align: center;
+}
+
+.brand img {
+  width: var(--logo-size);
+  height: var(--logo-size);
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+  margin: 0 auto;
+}
+
+.brand .title {
+  margin-top: 8px;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+/* ===== NAVIGATION ===== */
+.nav {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px;
+  border-radius: 8px;
+  color: #111;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav a:hover {
+  background: #f2f6fb;
+}
+
+.nav a.active {
+  background: #eef4ff;
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+
+/* ===== USER FOOTER ===== */
+.user-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid #f3f3f3;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #111;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+/* ===== HEADER ===== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.header h1 {
+  font-size: 28px;
+  margin: 0;
+}
+
+.header p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ===== GRID & CARDS ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.card {
+  background: var(--card);
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+.card h3 {
+  color: var(--accent);
+  margin: 0;
+  font-size: 18px;
+}
+
+.card p {
+  color: var(--muted);
+  margin: 10px 0;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  text-decoration: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center;
+  color: #777;
+  margin-top: 18px;
+  font-size: 13px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .sidebar {
+    display: none;
+  }
+}
+
+/* ===== RECENT ACTIVITY STYLES ===== */
+.activity-list {
+  margin-top: 20px;
+}
+
+.activity-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.activity-item:last-child {
+  border-bottom: none;
+}
+
+.activity-student {
+  font-weight: 600;
+}
+
+.activity-time {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.activity-status {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-present {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status-absent {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.status-pending {
+  background: #fff3cd;
+  color: #856404;
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div>
+      <div class="brand">
+        <img src="{{ url_for('static', filename='schoologo.png') }}" alt="Tap to Notify logo" />
+        <div class="title">Tap to Notify</div>
+      </div>
+
+      <nav class="nav">
+        <a href="{{ url_for('dashboard') }}" class="active">
+          <img src="https://www.svgrepo.com/download/535437/home.svg" width="18" height="18" alt="home icon" />
+          Dashboard
+        </a>
+        <a href="{{ url_for('parent_students') }}">
+          <img src="https://www.svgrepo.com/download/127598/graduation-hat.svg" width="18" height="18" alt="graduation hat icon" />
+          Linked Students
+        </a>
+        <a href="{{ url_for('student_status') }}">
+          <img src="https://www.svgrepo.com/download/479609/paper-and-pen.svg" width="18" height="18" alt="paper and pen icon" />
+          Student Status
+        </a>
+		<a href="{{ url_for('student_history') }}">
+		  <img src="https://www.svgrepo.com/download/509998/history.svg" width="18" height="18" alt="history icon" />
+		  Student History
+		</a>
+        <a href="{{ url_for('reports') }}">
+          <img src="https://www.svgrepo.com/download/535397/folder-open.svg" width="18" height="18" alt="folder icon" />
+          Reports
+        </a>
+        <a href="{{ url_for('profile') }}">
+          <img src="https://www.svgrepo.com/download/495688/setting-2.svg" width="18" height="18" alt="settings icon" />
+          Profile Setting
+        </a>
+        <a href="#" onclick="logout()">
+          <img src="https://www.svgrepo.com/download/507358/logout.svg" width="18" height="18" alt="logout icon" />
+          Log out
+        </a>
+      </nav>
+    </div>
+
+    <div class="user-footer">
+      <div class="avatar">{{ user_name[0:2] if user_name else 'PU' }}</div>
+      <div>
+        <div style="font-weight:700">{{ user_name if user_name else 'Parent User' }}</div>
+        <div style="color:var(--muted);font-size:13px">{{ session.user_email if session.user_email else 'parent@email.com' }}</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="header">
+      <div>
+        <h1>Dashboard</h1>
+        <p>Welcome, {{ user_name }}!</p>
+      </div>
+      <div>
+        <a class="btn" href="#" onclick="checkNotifications()">View Notifications</a>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Linked Students</h3>
+        <p>You currently have <strong>{{ student_count }}</strong> linked student{{ 's' if student_count != 1 else '' }}</p>
+        {% if students %}
+          <div style="margin: 10px 0; font-size: 14px;">
+            <strong>Your Students:</strong>
+            <ul style="margin: 5px 0; padding-left: 20px;">
+              {% for student in students %}
+                <li>{{ student.first_name }} {{ student.last_name }} - Grade {{ student.grade_level }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+        <a class="btn" href="{{ url_for('parent_students') }}">View Student List</a>
+      </div>
+      
+      <div class="card">
+        <h3>Current Status</h3>
+        <p>Check your student's current attendance and performance.</p>
+        <a class="btn" href="{{ url_for('student_status') }}">View Status</a>
+      </div>
+      
+      <div class="card">
+        <h3>Recent Activity</h3>
+        {% if recent_activity %}
+          <div class="activity-list">
+            {% for activity in recent_activity %}
+              <div class="activity-item">
+                <div>
+                  <div class="activity-student">{{ activity.first_name }} {{ activity.last_name }}</div>
+                  <div class="activity-time">
+                    {{ activity.date.strftime('%m/%d/%Y') }} 
+                    {% if activity.log_in_time %}
+                      - {{ activity.log_in_time.strftime('%I:%M %p') }}
+                    {% endif %}
+                  </div>
+                </div>
+                <div class="activity-status {{ 'status-present' if activity.log_in_time else 'status-pending' }}">
+                  {{ 'Present' if activity.log_in_time else 'No Activity' }}
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p>No recent activity found.</p>
+        {% endif %}
+        <a class="btn" href="{{ url_for('reports') }}" style="margin-top: 15px;">View Full History</a>
+      </div>
+      
+      <div class="card">
+        <h3>Update Information</h3>
+        <p>Update your contact info and manage linked students</p>
+        <a class="btn" href="{{ url_for('profile') }}">Go to Profile</a>
+      </div>
+    </div>
+    
+    <div class="footer">© 2025 Tap to Notify — All Rights Reserved.</div>
+  </main>
+</div>
+
+<script>
+function logout() {
+  if(confirm('Are you sure you want to log out?')) {
+    window.location.href = '{{ url_for('logout') }}';
+  }
+}
+
+function checkNotifications() {
+  // This would typically fetch real notifications from an API
+  alert('No new notifications at this time.');
+}
+
+// Auto-refresh dashboard every 30 seconds to show latest activity
+setTimeout(() => {
+  window.location.reload();
+}, 30000);
+</script>
+</body>
+</html>

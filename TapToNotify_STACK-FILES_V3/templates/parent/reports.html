@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Reports - Parent Panel — Tap to Notify</title>
+
+<style>
+/* ===== CSS VARIABLES ===== */
+:root {
+  --font: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  --sidebar-w: 230px;
+  --logo-size: 84px;
+  --accent: #0d6efd;
+  --bg: #e9e9e9;
+  --card: #fff;
+  --muted: #8a8a8a;
+  --radius: 12px;
+  --base: 15px;
+}
+
+/* ===== RESET & BASE STYLES ===== */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  font-size: var(--base);
+  color: #111;
+}
+
+/* ===== LAYOUT ===== */
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: var(--sidebar-w);
+  background: #fff;
+  border-right: 1px solid #e6e6e6;
+  padding: 22px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.main {
+  flex: 1;
+  padding: 28px 36px;
+}
+
+/* ===== BRAND ===== */
+.brand {
+  text-align: center;
+}
+
+.brand img {
+  width: var(--logo-size);
+  height: var(--logo-size);
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+  margin: 0 auto;
+}
+
+.brand .title {
+  margin-top: 8px;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+/* ===== NAVIGATION ===== */
+.nav {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px;
+  border-radius: 8px;
+  color: #111;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav a:hover {
+  background: #f2f6fb;
+}
+
+.nav a.active {
+  background: #eef4ff;
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+
+/* ===== USER FOOTER ===== */
+.user-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid #f3f3f3;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #111;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+/* ===== HEADER ===== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.header h1 {
+  font-size: 28px;
+  margin: 0;
+}
+
+.header p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--card);
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  margin-bottom: 20px;
+}
+
+.card h3 {
+  color: var(--accent);
+  margin: 0;
+  font-size: 18px;
+}
+
+.card p {
+  color: var(--muted);
+  margin: 10px 0;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  text-decoration: none;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn:hover {
+  background: #0b5ed7;
+}
+
+.btn-secondary {
+  background: green;
+}
+
+.btn-secondary:hover {
+  background: darkgreen;
+}
+
+.btn-tertiary {
+  background: gold;
+  color: #111;
+}
+
+.btn-tertiary:hover {
+  background: #e6c200;
+}
+
+.btn:disabled {
+  background: #6c757d;
+  cursor: not-allowed;
+}
+
+/* ===== FORM ELEMENTS ===== */
+.form-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.label {
+  width: 160px;
+  font-weight: 700;
+  color: #333;
+}
+
+.input, .form-control {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  width: 100%;
+  font-family: var(--font);
+}
+
+/* ===== TABLE STYLES ===== */
+.table-container {
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+th, td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+th {
+  background-color: #f8f9fa;
+  font-weight: 600;
+  color: #333;
+}
+
+tr:hover {
+  background-color: #f8f9fa;
+}
+
+/* ===== STATUS STYLES ===== */
+.status-time {
+  color: #198754;
+  font-weight: 600;
+}
+
+.status-missing {
+  color: #dc3545;
+  font-weight: 600;
+}
+
+/* ===== MESSAGE STYLES ===== */
+.message {
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  display: none;
+}
+
+.message.success {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.message.error {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.message.info {
+  background: #d1ecf1;
+  color: #0c5460;
+  border: 1px solid #bee5eb;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: var(--muted);
+}
+
+/* ===== FILTER SECTION ===== */
+.filter-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  align-items: flex-end;
+  margin-bottom: 20px;
+}
+
+.filter-group {
+  flex: 1;
+  min-width: 200px;
+}
+
+.filter-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center;
+  color: #777;
+  margin-top: 18px;
+  font-size: 13px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .sidebar {
+    display: none;
+  }
+  
+  .form-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .label {
+    width: 100%;
+  }
+  
+  .filter-section {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div>
+      <div class="brand">
+        <img src="{{ url_for('static', filename='schoologo.png') }}" alt="Tap to Notify logo" />
+        <div class="title">Tap to Notify</div>
+      </div>
+
+      <nav class="nav">
+        <a href="{{ url_for('dashboard') }}">
+          <img src="https://www.svgrepo.com/download/535437/home.svg" width="18" height="18" alt="home icon" />
+          Dashboard
+        </a>
+        <a href="{{ url_for('parent_students') }}">
+          <img src="https://www.svgrepo.com/download/127598/graduation-hat.svg" width="18" height="18" alt="graduation hat icon" />
+          Linked Students
+        </a>
+        <a href="{{ url_for('student_status') }}">
+          <img src="https://www.svgrepo.com/download/479609/paper-and-pen.svg" width="18" height="18" alt="paper and pen icon" />
+          Student Status
+        </a>
+		<a href="{{ url_for('student_history') }}">
+		  <img src="https://www.svgrepo.com/download/509998/history.svg" width="18" height="18" alt="history icon" />
+		  Student History
+		</a>
+        <a href="{{ url_for('reports') }}" class="active">
+          <img src="https://www.svgrepo.com/download/535397/folder-open.svg" width="18" height="18" alt="folder icon" />
+          Reports
+        </a>
+        <a href="{{ url_for('profile') }}">
+          <img src="https://www.svgrepo.com/download/495688/setting-2.svg" width="18" height="18" alt="settings icon" />
+          Profile Setting
+        </a>
+        <a href="{{ url_for('logout') }}">
+          <img src="https://www.svgrepo.com/download/507358/logout.svg" width="18" height="18" alt="logout icon" />
+          Log out
+        </a>
+      </nav>
+    </div>
+
+    <div class="user-footer">
+      <div class="avatar">{{ session['user_name'][0:2].upper() if session.get('user_name') else 'PU' }}</div>
+      <div>
+        <div style="font-weight:700">{{ session.get('user_name', 'Parent User') }}</div>
+        <div style="color:var(--muted);font-size:13px">{{ session.get('user_email', 'parent@email.com') }}</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="header">
+      <div>
+        <h1>Attendance Reports</h1>
+        <p style="color:var(--muted)">View and export attendance records for your linked students.</p>
+      </div>
+    </div>
+    
+    <div id="message" class="message" style="display: none;"></div>
+
+    <div class="card">
+      <h3>Generate Report</h3>
+      <p>Select filters to generate attendance reports for your students</p>
+      
+      <div class="filter-section">
+        <div class="filter-group">
+          <label for="studentSelect">Select Student</label>
+          <select id="studentSelect" class="form-control">
+            <option value="all">All Linked Students</option>
+            <!-- Students will be populated by JavaScript -->
+          </select>
+        </div>
+        
+        <div class="filter-group">
+          <label for="fromDate">Date From</label>
+          <input type="date" id="fromDate" class="form-control" />
+        </div>
+        
+        <div class="filter-group">
+          <label for="toDate">Date To</label>
+          <input type="date" id="toDate" class="form-control" />
+        </div>
+        
+        <div class="filter-group">
+          <button class="btn" onclick="loadReports()" id="loadBtn">Load Reports</button>
+          <button class="btn btn-secondary" onclick="exportPdf()" id="exportBtn">Export PDF</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="loading" class="loading" style="display: none;">
+      Loading attendance data...
+    </div>
+
+    <div class="card">
+      <h3>Attendance Records</h3>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Learner Number</th>
+              <th>Student Name</th>
+              <th>Grade</th>
+              <th>Log In</th>
+              <th>Log Out</th>
+            </tr>
+          </thead>
+          <tbody id="reports-table-body">
+            <tr>
+              <td colspan="6" class="loading">Select date range and click "Load Reports" to view data</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    
+    <div class="footer">© 2025 Tap to Notify — All Rights Reserved.</div>
+  </main>
+</div>
+
+<script>
+// Global variables
+let allReports = [];
+let allStudents = [];
+
+// Initialize the page
+document.addEventListener('DOMContentLoaded', function() {
+    loadStudentList();
+    setDefaultDates();
+});
+
+// Set default date range (last 7 days)
+function setDefaultDates() {
+    const today = new Date();
+    const lastWeek = new Date(today.getTime() - 7 * 24 * 60 * 60 * 1000);
+    
+    document.getElementById('fromDate').value = lastWeek.toISOString().split('T')[0];
+    document.getElementById('toDate').value = today.toISOString().split('T')[0];
+}
+
+// Load student list for the parent
+async function loadStudentList() {
+    try {
+        const response = await fetch('/api/parent/student_list');
+        const data = await response.json();
+        
+        if (data.success) {
+            allStudents = data.students;
+            const studentSelect = document.getElementById('studentSelect');
+            
+            // Clear existing options except "All Students"
+            studentSelect.innerHTML = '<option value="all">All Linked Students</option>';
+            
+            // Add students to dropdown
+            data.students.forEach(student => {
+                const option = document.createElement('option');
+                option.value = student.student_id;
+                option.textContent = `${student.first_name} ${student.last_name} (Grade ${student.grade_level})`;
+                studentSelect.appendChild(option);
+            });
+        }
+    } catch (error) {
+        showMessage('Error loading students: ' + error.message, 'error');
+    }
+}
+
+// Load reports based on filters
+async function loadReports() {
+    const dateFrom = document.getElementById('fromDate').value;
+    const dateTo = document.getElementById('toDate').value;
+    const studentId = document.getElementById('studentSelect').value;
+    
+    if (!dateFrom || !dateTo) {
+        showMessage('Please select both date ranges', 'error');
+        return;
+    }
+    
+    if (new Date(dateFrom) > new Date(dateTo)) {
+        showMessage('"Date From" cannot be after "Date To"', 'error');
+        return;
+    }
+    
+    const loadingElement = document.getElementById('loading');
+    const loadBtn = document.getElementById('loadBtn');
+    
+    loadingElement.style.display = 'block';
+    loadBtn.disabled = true;
+    loadBtn.textContent = 'Loading...';
+    
+    try {
+        const params = new URLSearchParams({
+            date_from: dateFrom,
+            date_to: dateTo,
+            student_id: studentId
+        });
+        
+        const response = await fetch(`/api/parent/reports?${params}`);
+        const data = await response.json();
+        
+        if (data.success) {
+            allReports = data.reports || [];
+            populateReportsTable();
+            
+            if (allReports.length === 0) {
+                showMessage('No attendance records found for the selected criteria', 'info');
+            } else {
+                showMessage(`Loaded ${allReports.length} attendance records`, 'success');
+            }
+        } else {
+            throw new Error(data.message || 'Failed to load reports');
+        }
+        
+    } catch (error) {
+        console.error('Error loading reports:', error);
+        showMessage('Error loading reports: ' + error.message, 'error');
+    } finally {
+        loadingElement.style.display = 'none';
+        loadBtn.disabled = false;
+        loadBtn.textContent = 'Load Reports';
+    }
+}
+
+// Populate reports table with real data
+function populateReportsTable() {
+    const tableBody = document.getElementById('reports-table-body');
+    
+    if (!allReports || allReports.length === 0) {
+        tableBody.innerHTML = '<tr><td colspan="6" class="loading">No records found for the selected criteria</td></tr>';
+        return;
+    }
+    
+    tableBody.innerHTML = allReports.map(report => {
+        // Handle potential null values
+        const date = report.date ? formatDisplayDate(report.date) : 'N/A';
+        const learnerNumber = report.learner_number || 'N/A';
+        const studentName = report.student_name || 'N/A';
+        const gradeLevel = report.grade_level || 'N/A';
+        const logInTime = report.log_in_time ? formatTime(report.log_in_time) : 'Not Yet';
+        const logOutTime = report.log_out_time ? formatTime(report.log_out_time) : 'Not Yet';
+        
+        // Determine status classes
+        const logInClass = report.log_in_time ? 'status-time' : 'status-missing';
+        const logOutClass = report.log_out_time ? 'status-time' : 'status-missing';
+        
+        return `
+            <tr>
+                <td>${date}</td>
+                <td>${learnerNumber}</td>
+                <td>${studentName}</td>
+                <td>Grade ${gradeLevel}</td>
+                <td>
+                    <span class="${logInClass}">
+                        ${logInTime}
+                    </span>
+                </td>
+                <td>
+                    <span class="${logOutClass}">
+                        ${logOutTime}
+                    </span>
+                </td>
+            </tr>
+        `;
+    }).join('');
+}
+
+// Export to PDF
+async function exportPdf() {
+    const dateFrom = document.getElementById('fromDate').value;
+    const dateTo = document.getElementById('toDate').value;
+    const studentId = document.getElementById('studentSelect').value;
+    
+    if (!dateFrom || !dateTo) {
+        showMessage('Please select date range before exporting', 'error');
+        return;
+    }
+    
+    const exportBtn = document.getElementById('exportBtn');
+    exportBtn.disabled = true;
+    exportBtn.textContent = 'Generating PDF...';
+    
+    try {
+        const formData = new FormData();
+        formData.append('date_from', dateFrom);
+        formData.append('date_to', dateTo);
+        formData.append('student', studentId);
+        
+        const response = await fetch('/parent/generate_report', {
+            method: 'POST',
+            body: formData
+        });
+        
+        if (response.ok) {
+            // Create download link
+            const blob = await response.blob();
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `parent_attendance_report_${dateFrom}_to_${dateTo}.pdf`;
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+            
+            showMessage('PDF exported successfully!', 'success');
+        } else {
+            throw new Error('Failed to generate PDF');
+        }
+        
+    } catch (error) {
+        showMessage('Error exporting PDF: ' + error.message, 'error');
+    } finally {
+        exportBtn.disabled = false;
+        exportBtn.textContent = 'Export PDF';
+    }
+}
+
+// Utility functions
+function formatDisplayDate(dateString) {
+    if (!dateString) return 'N/A';
+    
+    try {
+        const date = new Date(dateString);
+        if (isNaN(date.getTime())) {
+            return dateString;
+        }
+        return date.toLocaleDateString('en-GB'); // DD/MM/YYYY format
+    } catch (error) {
+        console.error('Error formatting date:', error);
+        return dateString;
+    }
+}
+
+function formatTime(timeString) {
+    if (!timeString || timeString === 'None' || timeString === 'null') return 'Not Yet';
+    
+    try {
+        // Handle timedelta format (like "2:19:33")
+        if (typeof timeString === 'string' && timeString.includes(':')) {
+            const parts = timeString.split(':');
+            
+            if (parts.length >= 2) {
+                let hours = parseInt(parts[0]);
+                const minutes = parseInt(parts[1]);
+                
+                // Handle days in timedelta
+                if (timeString.includes('day')) {
+                    const dayMatch = timeString.match(/(\d+) day/);
+                    if (dayMatch) {
+                        hours += parseInt(dayMatch[1]) * 24;
+                    }
+                }
+                
+                // Convert to 12-hour format
+                const period = hours >= 12 ? 'PM' : 'AM';
+                hours = hours % 12;
+                hours = hours === 0 ? 12 : hours;
+                
+                return `${hours}:${minutes.toString().padStart(2, '0')} ${period}`;
+            }
+        }
+        
+        // Fallback
+        return timeString;
+        
+    } catch (error) {
+        console.error('Error formatting time:', error, 'Raw:', timeString);
+        return timeString;
+    }
+}
+
+function showMessage(message, type) {
+    const messageElement = document.getElementById('message');
+    messageElement.textContent = message;
+    messageElement.className = `message ${type}`;
+    messageElement.style.display = 'block';
+    
+    setTimeout(() => {
+        messageElement.style.display = 'none';
+    }, 5000);
+}
+</script>
+</body>
+</html>
